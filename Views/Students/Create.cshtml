@@ -1,0 +1,66 @@
+@model DSWI_T2_VasquezDejoDesiderio.ViewModels.StudentRegistrationViewModel
+
+@{
+    ViewData["Title"] = "Registrar Estudiante";
+}
+
+<h2 class="mb-3">Registrar Estudiante y Asignar Cursos</h2>
+
+<form asp-action="Create" method="post" class="card p-4 shadow-sm">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="Ej. Desiderio Vasquez" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="DateOfBirth" class="form-label"></label>
+            <input asp-for="DateOfBirth" type="date" class="form-control" />
+            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" placeholder="correo@ejemplo.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <label class="form-label fw-semibold">Cursos disponibles</label>
+            <div class="border rounded p-3 bg-light">
+                @foreach (var course in Model.AvailableCourses)
+                {
+                    var isChecked = Model.SelectedCourseIds.Contains(course.Id);
+                    <div class="form-check mb-2">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="SelectedCourseIds"
+                               value="@course.Id"
+                               id="course_@course.Id"
+                               @(isChecked ? "checked" : null) />
+                        <label class="form-check-label" for="course_@course.Id">
+                            <strong>@course.Name</strong> (@course.Credit créditos)
+                            @if (!string.IsNullOrWhiteSpace(course.Description))
+                            {
+                                <span class="text-muted"> - @course.Description</span>
+                            }
+                        </label>
+                    </div>
+                }
+            </div>
+            <span asp-validation-for="SelectedCourseIds" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Guardar (Transacción)</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
